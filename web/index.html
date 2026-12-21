@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Carta de El Legado de Mi Abuela</title>
+<meta name="claude:search" content="Carta en línea de El Legado de Mi Abuela, restaurante campestre de comida arequipeña. Se eligen platos por categoría, con tamaños y precios, y el pedido con su total se arma como mensaje de WhatsApp para recojo, delivery o reserva. Mantel rojo a cuadros, madera clara y platos dibujados. Menú digital, catálogo y web de restaurante.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<header class="portada">
+  <div class="mesa" id="mesa"></div>
+  <div class="letrero"><span id="abuela"></span><h1>El Legado de<br>Mi Abuela</h1><p class="giro">Restaurante Campestre</p>
+    <p>Picantes, chicharrones y chicha de guiñapo, como en casa de la abuela.</p>
+    <a class="btn rojo" href="#carta">Ver la carta y pedir</a></div>
+</header>
+<nav class="cats" id="carta" aria-label="Categorías"><div class="fila" id="cats"></div></nav>
+<main class="todo"><div>
+  <div class="busca"><label for="q">Buscar en la carta</label><input id="q" type="search" placeholder="Rocoto, cuy, chicha..." autocomplete="off"></div>
+  <div id="platos"></div></div>
+  <aside id="pedido" aria-label="Tu pedido"><div class="papel"></div></aside>
+</main>
+<footer><div class="pie"><div><h2>Visítanos</h2><p id="dir"></p><p>Abre desde las 10 a. m.</p><a class="btn claro" id="mapa">Cómo llegar</a></div>
+  <div><h2>Reservas y delivery</h2><p>Celular y WhatsApp: <b id="tel"></b></p><p>Aceptamos tarjetas, Yape, transferencias y efectivo.</p><a class="btn claro" id="wa">Escribir por WhatsApp</a></div></div></footer>
+<button class="barra" id="barra" hidden></button><div id="aviso" role="status" aria-live="polite"></div>
+<script src="carta.js"></script><script src="dibujos.js"></script><script src="web.js"></script></body></html>
