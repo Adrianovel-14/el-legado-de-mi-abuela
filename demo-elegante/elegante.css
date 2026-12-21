@@ -1,0 +1,198 @@
+/* Versión elegante. Se carga encima de ../demo/estilos.css: aquí solo va lo que cambia de aspecto. */
+:root{
+--fondo:#f6f1e8;--papel:#fffdf8;--ink:#2e2018;--suave:#6d5a4a;--madera:#3a2519;--roble:#35221a;--roble2:#6b5140;--cobre:#8f4a1b;--rojo:#9c2c20;--verde:#3f6238;--linea:#e2d7c7;--borde:#cdbda8;--marfil:#f6ead6;--tinte:#efe4d2;--oro:#c9a264;--foco:#1f6f8b;--sombra:none;
+--titulo:Alegreya,Georgia,serif;--texto:"Alegreya Sans","Segoe UI",sans-serif}
+*{font-variant-numeric:lining-nums tabular-nums!important}
+html{overflow-x:clip}
+body{font:500 16px/1.4 var(--texto);letter-spacing:0}
+h1,.marca-t,.tope b,.modal header h2,.panel>h2,.piso{font-family:var(--titulo);font-weight:600;letter-spacing:0}
+h1{font-size:22px}
+h2{font-size:17px}
+small,.ayuda{font-size:14px}
+tbody td{font-size:15.5px}
+.marca-t{color:inherit;font-size:23px}
+.ic{stroke-width:1.6}
+input,select,textarea{border-color:var(--borde);background:var(--papel)}
+
+/* Botones: planos, sin sombra */
+.btn{background:var(--papel);border-color:var(--borde);font-weight:700;transition:background-color .15s,transform .12s}
+.btn.oscuro,.btn.cobre,.btn.verde,.btn.rojo{box-shadow:none}
+.btn.oscuro{background:var(--roble);border-color:var(--roble)}
+.btn.cobre{background:var(--cobre);border-color:var(--cobre)}
+.btn.verde{background:var(--verde);border-color:var(--verde)}
+.ultima .btn,[data-v=historial].btn,[data-v=cotizaciones].btn,[data-v=mesas].btn{background:var(--papel);color:var(--ink);border-color:var(--borde)}
+.ultima .btn:hover,.btn[data-a=ir]:hover{background:var(--tinte);filter:none}
+.btn:active:not(:disabled),.mesa:active,.fichas button:active:not(:disabled){transform:scale(.98)}
+.btn.rojo{background:none;color:var(--rojo);border-color:currentColor}
+.btn.rojo:hover:not(:disabled){background:var(--rojo);color:var(--papel);filter:none}
+.acc button,.mini{box-shadow:none}
+.grupo>span,.grupo>span.oscuro,.grupo>span.cobre{background:var(--tinte);color:var(--roble);border-color:var(--borde)}
+
+/* Entrada */
+.login>svg{filter:saturate(.72) brightness(.9)}
+.entrar{background:var(--papel);border:1px solid var(--oro);outline:1px solid var(--oro);outline-offset:-8px;border-radius:4px;padding:30px 36px 28px;box-shadow:0 18px 50px #2e201859}
+.entrar .marca-t{font-size:38px;margin-top:4px}
+.entrar .marca-t small{font-size:.5em}
+.entrar h1{justify-content:center;font-size:20px;margin:16px 0 4px}
+.entrar h2{font-size:15px;color:var(--suave)}
+.entrar .ayuda{color:var(--suave)}
+
+/* Riel de nogal */
+.riel,.tope,.cuerpo:before{background:linear-gradient(#3a2519c7,#3a2519c7),var(--veta),#6a4a30}
+.riel,.tope{color:var(--marfil)}
+.riel .pos{font:600 15px/1.2 var(--titulo)}
+.riel button:not(.pos):not(.avatar):hover{background:#f6ead624}
+.riel .on{background:var(--marfil)!important;color:var(--roble)}
+.riel .avatar{color:var(--roble);background:var(--marfil);border:0}
+.riel :focus-visible,.tope :focus-visible{outline-color:var(--marfil)}
+.cuerpo:before{height:6px}
+.flota{background:var(--papel);border-right:1px solid var(--linea)}
+.flota h2{margin:10px 15px 2px;padding:6px 0;border-radius:0;color:var(--suave);background:none;border-bottom:1px solid var(--linea);font-size:15px}
+.flota button:hover{background:var(--tinte)}
+.flota [aria-current]{background:var(--tinte);color:var(--cobre)}
+.yo{border:1px solid var(--borde)}
+
+/* Superficies: papel con línea fina */
+.tarjeta,.panel,.cab,.kpis>div{background:var(--papel);border:1px solid var(--linea);border-radius:6px}
+.tarjeta>header,.tarjeta>footer{background:none}
+.modal{background:var(--papel);border:0;border-radius:6px}
+.modal header{background:none}
+thead th,.tarjeta thead th{background:none;color:var(--suave);text-transform:none;font-size:14.5px;border-bottom:1px solid var(--roble2);border-radius:0}
+.chip{background:var(--tinte);color:var(--roble);text-transform:none;font-size:13.5px}
+.caja h2,.caja li small{text-transform:none}
+.kpis b,.cifras b,.tot p:first-child b{font-family:var(--titulo);font-weight:600}
+.kpis b{font-size:28px}
+.cifras{color:var(--ink);background:var(--papel);border-color:var(--linea)}
+.cifras>div+div{border-color:var(--linea)}
+.ahora{background:var(--tinte)}
+.columna>h2{background:none;color:var(--ink);border-bottom:1px solid var(--roble2);border-radius:0;padding-inline:2px}
+.papel{background:var(--papel)}
+
+/* Zonas: pestañas subrayadas */
+.zonas{gap:0;padding-block:0;background:var(--fondo);box-shadow:inset 0 -1px var(--borde)}
+.zonas button{min-height:54px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font:500 19px/1.2 var(--titulo);color:var(--suave)}
+.zonas button:hover{background:var(--tinte)}
+.zonas [aria-current]{background:none!important;color:var(--ink);border-color:var(--cobre)}
+.zonas i{font:700 14px/21px var(--texto);min-width:21px;background:var(--tinte);color:var(--cobre)}
+.piso{font-size:24px;margin-top:4px!important}
+.piso small{font:500 16px var(--texto)}
+
+/* Mesas: la libre descansa, la ocupada pesa, la que pide la cuenta llama */
+.mesas{gap:16px}
+.mesa,.ultima{height:138px;border-radius:6px;box-shadow:none}
+.mesa{align-items:center;justify-content:center;text-align:center;padding:12px;border:1px solid var(--borde);background:var(--papel);color:var(--ink);transition:border-color .15s,background-color .15s,transform .12s}
+.mesa b{font:600 24px/1.15 var(--titulo);padding:0 0 6px}
+.mesa span{flex:none;font-weight:500;font-size:18px;line-height:1.7}
+.mesa time,.mesa.libre span{display:none}
+.mesa em{padding:0;background:none;font-size:15px;line-height:1.15;white-space:normal}
+.mesa.libre em{color:var(--verde);font-weight:700}
+.mesa.ocupada{background:var(--roble);border-color:var(--roble);color:var(--marfil)}
+.mesa.borrador{background:var(--tinte);border:1px dashed var(--cobre)}
+.mesa.cuenta{background:var(--rojo);border-color:var(--rojo);color:var(--papel)}
+.mesa:hover{transform:none;border-color:var(--cobre)}
+.ultima{text-align:center;border:1px solid var(--linea);background:none;padding:11px 12px}
+.ultima .btn>span{white-space:normal;line-height:1.05}
+.ultima .btn .ic+span{text-align:left}
+
+/* Carta del pedido: el nombre completo, sobre papel */
+.cats{padding:12px 12px 6px}
+.cats button{border-color:var(--borde);background:none;font-size:15px;padding:4px 14px}
+.cats [aria-pressed=true]{background:var(--roble);border-color:var(--roble)}
+.fichas{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.fichas button{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:6px;box-shadow:none;background:var(--papel);color:var(--ink);transition:border-color .15s,transform .12s}
+.fichas button:hover:not(:disabled){transform:none;border-color:var(--cobre)}
+.fichas .foto{order:-1;width:100%;filter:saturate(.8)}
+.fichas .foto svg{height:74px}
+.fichas b{flex:1;width:100%;padding:8px 10px 0;font-size:15px;font-weight:700;line-height:1.2;white-space:normal;overflow-wrap:break-word}
+.pie{width:100%;padding:5px 10px 9px;font-size:15px}
+.pie i{background:var(--tinte);color:var(--verde);font-weight:700;font-size:13.5px}
+.pie .poco{background:#f3dfb4;color:#6a4200}
+.pie .no{background:var(--rojo);color:var(--papel)}
+.items{border-bottom:1px solid var(--linea)}
+.nada{background:none;color:var(--suave);font-weight:500;padding-top:32px}
+.orden li.env{background:none}
+.tot p:first-child b{font-size:28px;white-space:nowrap}
+.boleta{font-family:var(--texto);font-size:13px}
+.boleta h3{font-family:var(--titulo)}
+.boleta thead th{border-bottom:1px solid #000}
+
+@media(hover:none){.mesa:hover{border-color:var(--borde)}.mesa.ocupada:hover{border-color:var(--roble)}.mesa.cuenta:hover{border-color:var(--rojo)}}
+@media(max-width:640px){
+.entrar{padding:26px 24px 24px}
+.zonas{padding-block:0}
+.zonas button{font-size:17px;min-height:50px}
+.mesa,.ultima{height:124px}
+.mesa{padding:10px 11px}
+.mesa b{font-size:20px;padding:0 0 5px}
+.mesa span{font-size:16px}
+.mesa em{font-size:13.5px;padding:0;white-space:normal;line-height:1.15}
+.ultima{padding:8px;font-size:14px}
+.ultima .btn{font-size:13px}
+.tope b{font-size:19px}
+}
+
+/* Fotos de los productos */
+.foto:has(img){display:block;padding:0;overflow:hidden;filter:none!important}
+.foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.fichas .foto img{transition:transform .25s}
+.mini{width:52px;height:52px}
+.mini:has(img){padding:0;overflow:hidden}
+.mini img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{margin-top:4px;font-size:14px}
+.cred a{color:var(--suave)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.fichas button:hover:not(:disabled) img{transform:scale(1.04)}}
+
+/* Mi Negocio: un tema a la vez y aire alrededor de cada dato */
+main:has(.temas){padding:28px 36px 56px}
+main:has(.temas)>*{max-width:1240px;margin-inline:auto}
+main:has(.temas) .cab{background:none;border:0;padding:0;margin-bottom:22px}
+main:has(.temas) .cab h1{font-size:32px;flex-basis:100%}
+main:has(.temas) .cab h1 .ic{display:none}
+.periodo{gap:8px;margin-bottom:26px}
+.periodo button{border-color:var(--borde);border-radius:99px;background:none}
+.kpis{gap:0;margin-bottom:26px;border-block:1px solid var(--borde)}
+.kpis>div{padding:22px 26px;background:none;border:0;border-radius:0;gap:3px}
+.kpis>div:first-child{padding-left:0}
+.kpis>div+div{border-left:1px solid var(--linea)}
+.kpis b{font-size:36px;line-height:1.2}
+.ahora{gap:6px 26px;margin-bottom:26px;padding:12px 18px}
+.temas{display:flex;gap:30px;margin-bottom:26px;border-bottom:1px solid var(--borde);overflow-x:auto;scrollbar-width:none}
+.temas button{flex:none;min-height:48px;border-bottom:3px solid transparent;font:500 19px/1.2 var(--titulo);color:var(--suave)}
+.temas button:focus-visible{outline-offset:-2px}
+.temas button:hover{color:var(--ink)}
+.temas [aria-current]{color:var(--ink);border-color:var(--cobre)}
+.temas~.rejilla{gap:26px}
+.temas~.rejilla .panel{display:flex;flex-direction:column;padding:26px 28px}
+.temas~.rejilla .panel>h2{font-size:22px;margin-bottom:4px}
+.temas~.rejilla .dato{margin-bottom:26px;max-width:60ch}
+.temas~.rejilla .barras{gap:16px}
+.tema-semana,.tema-ganancia{grid-template-columns:minmax(0,1fr)}
+.tema-ganancia .clave{gap:14px;font-size:17px}
+.tema-ganancia .reparto{height:40px}
+.tema-ganancia .reparto i{line-height:40px}
+.cols{height:250px}
+.excel{align-self:start;gap:8px}
+.panel .excel{margin-top:24px}
+.panel .excel:hover{background:var(--tinte);filter:none}
+.excel .ic{width:18px;height:18px}
+.cuatro{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.cuatro>div{padding-top:14px}
+.cuatro h3{font:600 19px/1.3 var(--titulo)}
+.cuatro p{min-height:0;margin-bottom:12px;font-size:15px}
+.cuatro .simple li{padding:9px 0}
+
+@media(max-width:900px){
+main:has(.temas){padding:20px 18px 40px}
+.kpis>div,.kpis>div:first-child{padding:16px}
+.kpis>div:nth-child(odd){border-left:0;padding-left:0!important}
+.kpis>div:nth-child(n+3){border-top:1px solid var(--linea)}
+.kpis b{font-size:28px}
+.temas~.rejilla{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+.cuatro{grid-template-columns:minmax(0,1fr)}
+.kpis b{font-size:23px}
+.kpis>div,.kpis>div:first-child{padding:14px 10px}
+.temas{gap:22px}
+.temas~.rejilla .panel{padding:18px 16px}
+}

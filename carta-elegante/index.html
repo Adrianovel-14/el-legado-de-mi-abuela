@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Carta de El Legado de Mi Abuela</title>
+<meta name="description" content="Carta de El Legado de Mi Abuela, restaurante campestre en Arequipa. Sirve tu mesa con platos y chicha, y pide por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6f0d22">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600;700&family=Sansita:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mesa.css"></head><body>
+<header class="portada">
+  <img src="fotos/portada.webp" width="1500" height="1108" alt="Rocoto relleno con pastel de papa" fetchpriority="high">
+  <div class="letrero"><span id="abuela"></span><h1>El Legado de Mi Abuela</h1>
+    <p>Picantes, chicharrones y chicha de guiñapo, como en casa de la abuela.</p>
+    <div class="acciones"><a class="btn blanco" href="#carta">Servir mi mesa</a><a class="btn linea" id="reserva">Reservar</a></div></div>
+</header>
+<nav class="cats" id="carta" aria-label="Categorías"><div id="cats"></div></nav>
+<main>
+  <div class="menu">
+    <div class="busca"><label for="q">Buscar en la carta</label><input id="q" type="search" placeholder="Rocoto, cuy, chicha" autocomplete="off"></div>
+    <div id="platos"></div>
+  </div>
+  <aside id="pedido" aria-label="Tu mesa"><div class="hoja"></div></aside>
+</main>
+<footer><div class="pie">
+  <div><h2>Frente a Rústica, avenida Dolores</h2><p id="dir"></p><p>Abre desde las 10 a. m.</p><a class="btn linea" id="mapa">Cómo llegar</a></div>
+  <div><h2>Reservas y delivery al <span id="tel"></span></h2><p>Aceptamos tarjetas, Yape, transferencias y efectivo.</p><a class="btn linea" id="wa">Escribir por WhatsApp</a></div>
+  <p class="cred"><a href="creditos.html">Créditos de las fotos</a></p></div></footer>
+<button class="barra" id="barra" hidden></button><div id="aviso" role="status" aria-live="polite"></div>
+<script src="../web/carta.js"></script><script src="../web/dibujos.js"></script><script src="fotos.js"></script><script src="mesa.js"></script></body></html>

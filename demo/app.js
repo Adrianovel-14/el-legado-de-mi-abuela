@@ -13,7 +13,7 @@ const plural = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 
 /* ---------- Estado ---------- */
 let S;
-const V = { vista: '', q: '', cat: '', pag: 1, modo: 'fichas', mesa: 0, directa: [], coti: [], hDirecta: { cliente: 0, obs: '' }, hCoti: { cliente: 0, obs: '' }, modal: null, bajo: false, mozo: '', tipo: '', zona: 0, per: 'mes', panel: '', yo: false };
+const V = { vista: '', q: '', cat: '', pag: 1, modo: 'fichas', mesa: 0, directa: [], coti: [], hDirecta: { cliente: 0, obs: '' }, hCoti: { cliente: 0, obs: '' }, modal: null, bajo: false, mozo: '', tipo: '', zona: 0, per: 'mes', tema: 'ventas', panel: '', yo: false };
 
 const user = () => S.usuarios.find((u) => u.id === S.sesion);
 const nom = (id) => S.usuarios.find((u) => u.id === id)?.nombre ?? id;
@@ -97,8 +97,10 @@ const IC = {
   casa: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', secund: 'M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4zM7 6h.01M7 12h.01M7 18h.01', reportes: 'M4 4v16h16M7 15l4-5 3 3 5-7M15 6h4v4', admin: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4',
   clientes: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 2-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6', gastos: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12h8', cotizaciones: 'M4 4h16v16H4zM8 4v16M11 9h6M11 13h6', vendidos: 'M4 5h2l2 10h10l2-7H7M9 19h.01M17 19h.01M12 3v4M10 5h4', top: 'M8 4v16l-4-4M16 20V4l4 4', orden: 'M4 20l4-1L20 7l-3-3L5 16z',
   basura: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6', imprimir: 'M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z', borrar: 'M9 5h11v14H9l-6-7zM12 9l5 6M17 9l-5 6', lista: 'M4 6h.01M4 12h.01M4 18h.01M8 6h12M8 12h12M8 18h12', fichas: 'M4 4h16v16H4zM4 10h16M10 4v16', carpeta: 'M3 6h6l2 2h10v11H3z', volver: 'M9 5L4 10l5 5M4 10h11a5 5 0 0 1 5 5v4', dinero: 'M3 7h18v10H3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', celu: 'M8 3h8v18H8zM11 18h2', tarjeta: 'M3 6h18v12H3zM3 10h18', fecha: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', persona: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 3-7 8-7s8 2 8 7',
-  salir: 'M10 4H4v16h6M9 12h11M16 8l4 4-4 4', menu: 'M4 6h16M4 12h16M4 18h16', buscar: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', mas: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18',
+  bajar: 'M12 4v11M7 11l5 5 5-5M4 20h16', salir: 'M10 4H4v16h6M9 12h11M16 8l4 4-4 4', menu: 'M4 6h16M4 12h16M4 18h16', buscar: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', mas: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18',
 };
+/* Extras de demo-elegante: FOTOS (por nombre de carta) y EXCEL. Sin ellos se ven los dibujos y las tablas. */
+const imagen = (p) => { const f = globalThis.FOTOS?.[CARTA[p.id - 1]?.[0]]; return f ? `<img src="${f}" alt="" loading="lazy" decoding="async">` : dibujo(p.cat); };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const NOMBRES = { mesas: 'POS (Pedidos - En Curso)', pos: 'POS (Venta Directa)', historial: 'Historial de Ventas', cotizacion: 'Nueva Cotización', cotizaciones: 'Historial de Cotizaciones', productos: 'Productos', clientes: 'Clientes y Proveedores', caja: 'Abrir/Cerrar Caja Chica', gastos: 'Gastos Operativos', vendidos: 'Productos Vendidos', top: 'Más | Menos Vendidos', resumen: 'Mi Negocio', control: 'Control de Mozos', kardex: 'Movimientos de Stock', usuarios: 'Usuarios y Permisos', comandas: 'Comandas de Barra', repisa: 'Stock de Barra', conteo: 'Conteo de Turno', recetas: 'Recetas' };
 const ROL = { mozo: 'Mozo', bartender: 'Bartender', admin: 'Administrador' };
@@ -136,7 +138,7 @@ const modos = () => `<div class="modos" role="group" aria-label="Ver como"><butt
 function lista(modo) {
   const ps = buscar(S.productos.filter((p) => p.activo)), fich = modo === 'fichas', pp = fich ? 24 : 15, n = Math.max(1, Math.ceil(ps.length / pp)), pg = Math.min(V.pag, n), de = (pg - 1) * pp, vis = ps.slice(de, de + pp);
   const cuerpo = !ps.length ? '<p class="vacio">Ningún producto coincide con la búsqueda.</p>'
-    : fich ? `<div class="fichas">${vis.map((p) => `<button data-a="agregar" data-id="${p.id}" title="${esc(p.nombre)}" ${disp(p) <= 0 ? 'disabled' : ''}><b>${esc(p.nombre)}</b><span class="foto" style="background:${FONDO[p.cat]}">${dibujo(p.cat)}</span><span class="pie">${sol(p.precio)}<i class="${disp(p) <= 0 ? 'no' : disp(p) <= p.min ? 'poco' : ''}">${disp(p)}</i></span></button>`).join('')}</div>`
+    : fich ? `<div class="fichas">${vis.map((p) => `<button data-a="agregar" data-id="${p.id}" title="${esc(p.nombre)}" ${disp(p) <= 0 ? 'disabled' : ''}><b>${esc(p.nombre)}</b><span class="foto" style="background:${FONDO[p.cat]}">${imagen(p)}</span><span class="pie">${sol(p.precio)}<i class="${disp(p) <= 0 ? 'no' : disp(p) <= p.min ? 'poco' : ''}">${disp(p)}</i></span></button>`).join('')}</div>`
     : tabla(['N°', 'Productos', 'Categoría', '>Precio', ''], vis.map((p, i) => `<tr><td><b>${de + i + 1}.</b></td><td>${esc(p.nombre)} ${pill(p)}</td><td>${chip(p.cat)}</td><td class="der">${dinero(p.precio)}</td><td class="der"><button class="btn cobre chico" data-a="agregar" data-id="${p.id}" aria-label="Agregar ${esc(p.nombre)}" ${disp(p) <= 0 && V.vista !== 'cotizacion' ? 'disabled' : ''}>${ic('cotizacion')}</button></td></tr>`), '', 'prod');
   const b = (v, t, off, on) => `<button data-a="pag" data-v="${v}" ${off ? 'disabled' : ''} aria-pressed="${!!on}" ${isNaN(t) ? `aria-label="${t === '‹' ? 'Anterior' : 'Siguiente'}"` : ''}>${t}</button>`;
   return `<div class="corre" data-sc="lista">${cuerpo}</div><footer><nav class="pags" aria-label="Páginas">${b(pg - 1, '‹', pg < 2)}${Array.from({ length: n }, (_, i) => b(i + 1, i + 1, false, pg === i + 1)).join('')}${b(pg + 1, '›', pg >= n)}</nav></footer>`;
@@ -173,7 +175,7 @@ const VISTAS = {
     const mozo = user().rol === 'mozo';
     const ultima = `<div class="ultima"><b>Última Venta:</b><button class="btn cobre" data-a="ultima" aria-label="Imprimir la última venta" title="Imprimir la última venta">${ic('imprimir')}</button><button class="btn oscuro" data-a="ir" data-v="historial">${ic('carpeta')}<span>Historial de Ventas</span></button></div>`;
     const [z, a, b, pre] = PISOS[V.zona];
-    return `<nav class="zonas" aria-label="Dónde se atiende">${PISOS.map(([t, x, y], k) => { const oc = S.mesas.slice(x - 1, y).filter((m) => m.items.length).length; return `<button data-a="zona" data-k="${k}" ${k === V.zona ? 'aria-current="true"' : ''}>${t}${oc ? `<i title="${oc} en curso" aria-label="${oc} en curso">${oc}</i>` : ''}</button>`; }).join('')}</nav><h2 class="piso">${z}<small>${pre ? `Pedidos ${corto(a)} a ${corto(b)}` : `Mesas ${a} a ${b}`}</small></h2><div class="mesas">${ultima}${S.mesas.slice(a - 1, b).map((m) => { const e = estado(m), ajena = mozo && m.mozo && m.mozo !== S.sesion; return `<button class="mesa ${e}" data-a="mesa" data-n="${m.n}"><b>${sitio(m.n)}</b><span>${e === 'libre' ? '-' : `${ajena ? '' : sol(total(m.items)) + '<br>'}${hace(m.t)}`}</span><em>${e === 'libre' ? EST[e] : `${esc(nom(m.mozo))}: ${(pre && e === 'ocupada' ? 'en curso' : EST[e].toLowerCase())}`}</em></button>`; }).join('')}</div>`;
+    return `<nav class="zonas" aria-label="Dónde se atiende">${PISOS.map(([t, x, y], k) => { const oc = S.mesas.slice(x - 1, y).filter((m) => m.items.length).length; return `<button data-a="zona" data-k="${k}" ${k === V.zona ? 'aria-current="true"' : ''}>${t}${oc ? `<i title="${oc} en curso" aria-label="${oc} en curso">${oc}</i>` : ''}</button>`; }).join('')}</nav><h2 class="piso">${z}<small>${pre ? `Pedidos ${corto(a)} a ${corto(b)}` : `Mesas ${a} a ${b}`}</small></h2><div class="mesas">${ultima}${S.mesas.slice(a - 1, b).map((m) => { const e = estado(m), ajena = mozo && m.mozo && m.mozo !== S.sesion; return `<button class="mesa ${e}" data-a="mesa" data-n="${m.n}"><b>${sitio(m.n)}</b><span>${e === 'libre' ? '-' : `${ajena ? '' : sol(total(m.items))}<time>${hace(m.t)}</time>`}</span><em>${e === 'libre' ? EST[e] : `${esc(nom(m.mozo))}: ${(pre && e === 'ocupada' ? 'en curso' : EST[e].toLowerCase())}`}</em></button>`; }).join('')}</div>`;
   },
   orden: () => venta(V.modo, 'POS', `${modos()}<button class="btn verde" data-a="ir" data-v="mesas">${ic('volver')}Volver</button>`),
   pos: () => venta(V.modo, 'POS', `${modos()}<button class="btn oscuro" data-a="ultima" aria-label="Imprimir la última venta" title="Imprimir la última venta">${ic('imprimir')}</button>`),
@@ -190,14 +192,17 @@ const VISTAS = {
   clientes: () => tarjeta('Clientes y Proveedores', '', `<div class="fila herr">${buscador('Nombre, Documento')}<span class="hueco"></span><button class="btn oscuro" data-a="modal" data-t="cliente">${ic('mas')}Nuevo Registro</button></div>${tabla(['N°', 'Nombre o Razón Social', 'Documento', 'Tipo'], S.clientes.filter((c) => coincide(c.nombre, c.doc, c.tipo)).map((c, i) => `<tr><td><b>${i + 1}.</b></td><td>${esc(c.nombre)}</td><td>${c.doc.length === 11 ? 'RUC' : 'DNI'}: ${c.doc}</td><td>${chip(c.tipo)}</td></tr>`))}`),
   vendidos() {
     const vs = vendidos().filter((x) => coincide(x.p.nombre, x.p.cat));
-    return tarjeta(user().rol === 'mozo' ? 'Mis Productos Vendidos' : 'Productos Vendidos', '', `<div class="fila herr">${buscador()}</div>${tabla(['N°', 'Producto', 'Categoría', '>Precio de Venta', '>Cant. Vendida', '>Total Ventas'], vs.map((x, i) => `<tr><td><b>${i + 1}.</b></td><td><span class="mini" style="background:${FONDO[x.p.cat]}">${dibujo(x.p.cat)}</span>${esc(x.p.nombre)}</td><td>${chip(x.p.cat)}</td><td class="der">${dinero(x.p.precio)}</td><td class="der"><span class="pill">${x.q} und</span></td><td class="der">${dinero(x.t, 'bien')}</td></tr>`))}`);
+    HOJAS = [['Productos vendidos', 'Productos vendidos', [['Producto', 't'], ['Categoría', 't'], ['Precio de venta', 's'], ['Cant. vendida', 'n', 1], ['Total ventas', 's', 1]], vs.map((z) => [z.p.nombre, z.p.cat, z.p.precio, z.q, z.t])]];
+    return tarjeta(user().rol === 'mozo' ? 'Mis Productos Vendidos' : 'Productos Vendidos', globalThis.EXCEL && vs.length ? botonExcel(0) : '', `<div class="fila herr">${buscador()}</div>${tabla(['N°', 'Producto', 'Categoría', '>Precio de Venta', '>Cant. Vendida', '>Total Ventas'], vs.map((x, i) => `<tr><td><b>${i + 1}.</b></td><td><span class="mini" style="background:${FONDO[x.p.cat]}">${imagen(x.p)}</span>${esc(x.p.nombre)}</td><td>${chip(x.p.cat)}</td><td class="der">${dinero(x.p.precio)}</td><td class="der"><span class="pill">${x.q} und</span></td><td class="der">${dinero(x.t, 'bien')}</td></tr>`))}`);
   },
   top() {
     const vs = vendidos(), adm = user().rol === 'admin', q = new Map(vs.map((x) => [x.p.id, x.q])), menos = S.productos.filter((p) => p.activo).map((p) => [p, q.get(p.id) || 0]).sort((a, b) => a[1] - b[1]).slice(0, 10);
     const rent = vs.map((x) => [x.p.nombre, x.t - x.q * costo(x.p)]).sort((a, b) => b[1] - a[1]), ing = vs.map((x) => [x.p.nombre, x.t]).sort((a, b) => b[1] - a[1]);
-    return `<div class="rejilla">${tarjeta('Productos Más Vendidos', '', dona(vs.map((x) => [x.p.nombre, x.q]), (n) => num(n, 0) + ' und'), 'recetas')}${tarjeta(adm ? 'Productos Más Rentables' : 'Productos con Más Ingreso', '', dona(adm ? rent : ing, sol), 'dinero')}</div>${tarjeta('Productos Menos Vendidos', '', tabla(['N°', 'Producto', 'Categoría', '>Cant. Vendida'], menos.map(([p, n], i) => `<tr><td><b>${i + 1}.</b></td><td>${esc(p.nombre)}</td><td>${chip(p.cat)}</td><td class="der"><span class="pill ${n ? '' : 'critico'}">${n} und</span></td></tr>`)), 'productos')}`;
+    HOJAS = [['Menos vendidos', 'Productos menos vendidos', [['Producto', 't'], ['Categoría', 't'], ['Cant. vendida', 'n', 1]], menos.map(([p, n]) => [p.nombre, p.cat, n])]];
+    return `<div class="rejilla">${tarjeta('Productos Más Vendidos', '', dona(vs.map((x) => [x.p.nombre, x.q]), (n) => num(n, 0) + ' und'), 'recetas')}${tarjeta(adm ? 'Productos Más Rentables' : 'Productos con Más Ingreso', '', dona(adm ? rent : ing, sol), 'dinero')}</div>${tarjeta('Productos Menos Vendidos', globalThis.EXCEL ? botonExcel(0) : '', tabla(['N°', 'Producto', 'Categoría', '>Cant. Vendida'], menos.map(([p, n], i) => `<tr><td><b>${i + 1}.</b></td><td>${esc(p.nombre)}</td><td>${chip(p.cat)}</td><td class="der"><span class="pill ${n ? '' : 'critico'}">${n} und</span></td></tr>`)), 'productos')}`;
   },
   resumen() {
+    HOJAS = [];
     const R = rango(V.per), x = junta(R.a, R.b), y = R.ca ? junta(R.ca, R.cb) : null, dia = R.tipo === 'dia', anio = R.tipo === 'anio';
     const hoy = junta(HOY(), HOY()), pend = S.anul.filter((a) => a.estado === 'pendiente').length, ab = S.mesas.filter((m) => m.items.length);
     const bajos = S.insumos.filter((i) => nivel(i) !== 'ok').length, agot = S.productos.filter((p) => !p.rec && p.activo && p.stock <= p.min).length;
@@ -209,8 +214,8 @@ const VISTAS = {
     const act = new Date(R.b), en = +new Date(act.getFullYear(), act.getMonth(), 1), mejorM = ms.reduce((a, b) => b.v > a.v ? b : a);
     const ds = DIAS().filter((d) => { const f = new Date(d.t); return +new Date(f.getFullYear(), f.getMonth(), 1) === en; }), mejorD = ds.reduce((a, b) => b.v > a.v ? b : a);
     const largo = (t) => `${SEM[new Date(t).getDay()]} ${new Date(t).getDate()}`, prom = suma(ds, (d) => d.v) / ds.length;
-    const cM = `<section class="panel ${anio ? 'ancho' : ''}"><h2>Ventas por mes</h2><p class="dato">${mejorM.nom[0].toUpperCase() + mejorM.nom.slice(1)} fue el mejor mes, con ${sol0(mejorM.v)}. Toca un mes para verlo.</p>${cols(ms.map((m) => ({ k: m.k, et: m.et, v: m.v, tip: `${m.nom}: ${sol0(m.v)}, ${m.n} pedidos`, sel: !anio && m.a === en, top: m === mejorM })))}${enTabla(['Mes', '>Ventas', '>Pedidos', '>Ticket promedio'], ms.map((m) => [m.nom, sol(m.v), m.n, sol(m.v / (m.n || 1))]))}</section>`;
-    const cD = anio ? '' : `<section class="panel"><h2>Ventas por día, ${MESES[act.getMonth()]}</h2><p class="dato">El mejor día fue el ${largo(mejorD.t)}, con ${sol0(mejorD.v)}. Toca un día para verlo.</p>${cols(ds.map((d) => ({ k: 'd:' + d.t, et: new Date(d.t).getDate(), v: d.v, tip: `${largo(d.t)}: ${sol0(d.v)}, ${d.n} pedidos${d.t === HOY() ? ', en curso' : ''}`, sel: dia && d.t === R.a, top: d === mejorD })), prom)}${enTabla(['Día', '>Ventas', '>Pedidos', '>Ticket promedio'], ds.map((d) => [largo(d.t), sol(d.v), d.n, sol(d.v / (d.n || 1))]))}</section>`;
+    const cM = `<section class="panel ${anio ? 'ancho' : ''}"><h2>Ventas por mes</h2><p class="dato">${mejorM.nom[0].toUpperCase() + mejorM.nom.slice(1)} fue el mejor mes, con ${sol0(mejorM.v)}. Toca un mes para verlo.</p>${cols(ms.map((m) => ({ k: m.k, et: m.et, v: m.v, tip: `${m.nom}: ${sol0(m.v)}, ${m.n} pedidos`, sel: !anio && m.a === en, top: m === mejorM })))}${enTabla('Ventas por mes', 'Ventas por mes', [['Mes', 'm'], ['Ventas', 's', 1], ['Pedidos', 'n', 1], ['Ticket promedio', 's']], ms.map((m) => [m.a, m.v, m.n, m.v / (m.n || 1)]))}</section>`;
+    const cD = anio ? '' : `<section class="panel"><h2>Ventas por día, ${MESES[act.getMonth()]}</h2><p class="dato">El mejor día fue el ${largo(mejorD.t)}, con ${sol0(mejorD.v)}. Toca un día para verlo.</p>${cols(ds.map((d) => ({ k: 'd:' + d.t, et: new Date(d.t).getDate(), v: d.v, tip: `${largo(d.t)}: ${sol0(d.v)}, ${d.n} pedidos${d.t === HOY() ? ', en curso' : ''}`, sel: dia && d.t === R.a, top: d === mejorD })), prom)}${enTabla('Ventas por día', `Ventas por día, ${MESES[act.getMonth()]} ${act.getFullYear()}`, [['Día', 'd'], ['Ventas', 's', 1], ['Pedidos', 'n', 1], ['Ticket promedio', 's']], ds.map((d) => [d.t, d.v, d.n, d.v / (d.n || 1)]))}</section>`;
     /* Pagos y canales */
     const parte = (o, oy) => barras(orden(o).map(([n, v]) => [n, v, `${num(pct(v, x.v))} % de las ventas${oy ? `, antes ${num(pct(oy[n] || 0, y.v))} %` : ''}`, `${num(pct(v, x.v), 0)} %`]), sol0);
     const [m1] = orden(x.met), oy = y && y.n ? y : null, fuera = pct((x.zona.Llevar || 0) + (x.zona.Delivery || 0), x.v), fueraY = oy && pct((oy.zona.Llevar || 0) + (oy.zona.Delivery || 0), oy.v);
@@ -231,11 +236,23 @@ const VISTAS = {
       cC = `<section class="panel ancho"><h2>Lo que más ganancia dejó</h2><p class="dato">Venta menos insumos, por producto.</p>${barras(t, sol0)}</section>`;
     }
     const aviso1 = (n, t, v) => n ? `<button data-a="ir" data-v="${v}"><b>${n}</b> ${t}</button>` : '';
-    return cab('Mi Negocio', '', R.txt)
+    let cuerpo = `<div class="rejilla">${cM}${cD}${cP}${cZ}${cS}${cR}${cC}</div>`;
+    /* En la versión elegante, un tema a la vez; el Excel lleva todo el periodo */
+    if (globalThis.EXCEL) {
+      const T = [['ventas', 'Ventas', cM + cD], ['pagos', 'Pagos y canales', cP + cZ], ...(dia ? [] : [['semana', 'Días de la semana', cS], ['ganancia', 'Ganancia', cR]]), ['platos', 'Platos', cC]], sel = T.find((t) => t[0] === V.tema) || T[0];
+      const cmp = oy ? [[`Antes (${R.cmp})`, 's']] : [], reparto = (nombre, titulo, col, o, a) => [nombre, titulo, [[col, 't'], ['Ventas', 's', 1], ['% de las ventas', 'p'], ...cmp], orden(o).map(([n, v]) => [n, v, x.v ? v / x.v : 0, ...(oy ? [a?.[n] || 0] : [])])];
+      PERIODO = R.txt;
+      HOJAS.push(
+        ['Resumen', 'Mi Negocio', [['Concepto', 't'], ['Monto', 's'], ...cmp], [['Ventas', (z) => z.v], ['Costo de insumos', (z) => z.c], ['Ganancia después de insumos', (z) => z.v - z.c], ['Gastos operativos', (z) => z.g], ['Queda antes de impuestos', (z) => z.v - z.c - z.g], ['Ticket promedio', (z) => z.v / (z.n || 1)]].map(([n, f]) => [n, f(x), ...(oy ? [f(oy)] : [])])],
+        reparto('Medios de pago', 'Con qué pagan', 'Medio de pago', x.met, oy?.met), reparto('Canales', 'Dónde se vende', 'Canal', x.zona, oy?.zona),
+        ['Productos', 'Ventas y ganancia por producto', [['Producto', 't'], ['Categoría', 't'], ['Vendidos', 'n', 1], ['Ventas', 's', 1], ['Insumos', 's', 1], ['Ganancia', 's', 1], ['Margen', 'p']], Object.entries(x.prod).map(([k, [q, v, c]]) => [P(+k)?.nombre || 'Producto', P(+k)?.cat || '', q, v, c, v - c, v ? (v - c) / v : 0]).sort((a, b) => b[3] - a[3])]);
+      cuerpo = `<nav class="temas" aria-label="Tema del reporte">${T.map(([k, t]) => `<button data-a="tema" data-v="${k}" ${k === sel[0] ? 'aria-current="true"' : ''}>${t}</button>`).join('')}</nav><div class="rejilla tema-${sel[0]}">${sel[2]}</div>`;
+    }
+    return cab('Mi Negocio', globalThis.EXCEL ? botonExcel('todo', 'Exportar todo en Excel', 'verde') : '', R.txt)
       + `<div class="periodo" role="group" aria-label="Periodo">${per.map(([k, t]) => `<button data-a="per" data-k="${k}" aria-pressed="${V.per === k}">${t}</button>`).join('')}</div>
       <div class="ahora"><span>Ahora mismo:</span><span><b>${sol0(hoy.v)}</b> vendidos hoy</span>${aviso1(ab.length, `${ab.length === 1 ? 'pedido abierto' : 'pedidos abiertos'}, ${sol0(suma(ab, (m) => total(m.items)))} por cobrar`, 'mesas')}${aviso1(pend, pend === 1 ? 'anulación por aprobar' : 'anulaciones por aprobar', 'control')}${aviso1(bajos, 'insumos de barra por reponer', 'repisa')}${aviso1(agot, agot === 1 ? 'plato por agotarse' : 'platos por agotarse', 'productos')}</div>
       <div class="kpis">${kpi('Ventas', (z) => z.v, sol0)}${kpi('Ganancia después de insumos', (z) => z.v - z.c, sol0, (z) => `${num(pct(z.v - z.c, z.v), 0)} % de la venta`)}${kpi('Pedidos cobrados', (z) => z.n, (n) => num(n, 0))}${kpi('Ticket promedio', (z) => z.n ? z.v / z.n : 0, sol)}</div>
-      <div class="rejilla">${cM}${cD}${cP}${cZ}${cS}${cR}${cC}</div>`;
+      ${cuerpo}`;
   },
   control() {
     const pend = S.anul.filter((a) => a.estado === 'pendiente');
@@ -250,7 +267,7 @@ const VISTAS = {
   productos() {
     const adm = user().rol === 'admin', ps = buscar(S.productos).filter((p) => !p.borrado && (adm || p.activo) && (!V.bajo || disp(p) <= p.min));
     const herr = `<div class="fila herr">${buscador()}<div class="grupo"><span class="oscuro">${ic('productos')}</span><select id="f-cat" data-c="catsel" aria-label="Categoría"><option value="">Todas las Categorías</option>${CATS.map((c) => `<option ${V.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div><span class="hueco"></span>${adm ? `<button class="btn oscuro" data-a="modal" data-t="producto">${ic('mas')}Nuevo Producto</button>` : ''}</div>`;
-    const fila = (p, i) => `<tr class="${p.activo ? '' : 'inactivo'}"><td><b>${i + 1}.</b></td><td><span class="mini" style="background:${FONDO[p.cat]}">${dibujo(p.cat)}</span>${esc(p.nombre)}</td><td>${chip(p.cat)}</td><td>${pill(p)}</td>${adm ? `<td class="der">${p.rec ? `<span class="v-costo">${costo(p).toFixed(2)}</span>` : `<input class="n v-costo" id="c-${p.id}" type="number" min="0" step="0.1" value="${p.costo.toFixed(2)}" data-c="costo" data-id="${p.id}" aria-label="Costo de ${esc(p.nombre)}">`}</td><td class="der"><input class="n v-precio" id="p-${p.id}" type="number" min="0" step="0.5" value="${p.precio.toFixed(2)}" data-c="precio" data-id="${p.id}" aria-label="Precio de ${esc(p.nombre)}"></td><td class="der margen">${margen(p)}</td><td class="der"><span class="acc"><button class="cobre" data-a="modal" data-t="editar" data-id="${p.id}" title="Editar" aria-label="Editar ${esc(p.nombre)}">${ic('orden')}</button><button class="peligro" data-a="modal" data-t="eliminar" data-id="${p.id}" title="Eliminar" aria-label="Eliminar ${esc(p.nombre)}">${ic('basura')}</button></span></td>` : `<td class="der"><span class="v-precio">${p.precio.toFixed(2)}</span></td>`}</tr>`;
+    const fila = (p, i) => `<tr class="${p.activo ? '' : 'inactivo'}"><td><b>${i + 1}.</b></td><td><span class="mini" style="background:${FONDO[p.cat]}">${imagen(p)}</span>${esc(p.nombre)}</td><td>${chip(p.cat)}</td><td>${pill(p)}</td>${adm ? `<td class="der">${p.rec ? `<span class="v-costo">${costo(p).toFixed(2)}</span>` : `<input class="n v-costo" id="c-${p.id}" type="number" min="0" step="0.1" value="${p.costo.toFixed(2)}" data-c="costo" data-id="${p.id}" aria-label="Costo de ${esc(p.nombre)}">`}</td><td class="der"><input class="n v-precio" id="p-${p.id}" type="number" min="0" step="0.5" value="${p.precio.toFixed(2)}" data-c="precio" data-id="${p.id}" aria-label="Precio de ${esc(p.nombre)}"></td><td class="der margen">${margen(p)}</td><td class="der"><span class="acc"><button class="cobre" data-a="modal" data-t="editar" data-id="${p.id}" title="Editar" aria-label="Editar ${esc(p.nombre)}">${ic('orden')}</button><button class="peligro" data-a="modal" data-t="eliminar" data-id="${p.id}" title="Eliminar" aria-label="Eliminar ${esc(p.nombre)}">${ic('basura')}</button></span></td>` : `<td class="der"><span class="v-precio">${p.precio.toFixed(2)}</span></td>`}</tr>`;
     return tarjeta('Productos', `<label class="check">Filtrar Bajo Stock<input type="checkbox" role="switch" id="f-bajo" data-c="bajo" ${V.bajo ? 'checked' : ''}></label>`, herr + tabla(adm ? ['N°', 'Producto', 'Categoría', 'Stock', '>Costo (S/)', '>Precio (S/)', '>Margen', '>Acciones'] : ['N°', 'Producto', 'Categoría', 'Stock', '>Precio (S/)'], ps.map(fila), 'Ningún producto con este filtro.'));
   },
   kardex: () => tarjeta('Movimientos de Stock', '', `<div class="fila herr">${buscador('Producto, Usuario, Motivo')}</div>${tabla(['Fecha', 'Producto', 'Movimiento', '>Cantidad', '>Saldo', 'Usuario', 'Motivo'], S.kardex.filter((k) => (user().rol === 'admin' || S.insumos.some((i) => i.nombre === k.item)) && coincide(k.item, k.tipo, k.motivo, nom(k.user))).slice(0, 120).map((k) => `<tr><td>${fecha(k.t)}</td><td>${esc(k.item)}</td><td>${chip(k.tipo)}</td><td class="der num">${esc(k.q)}</td><td class="der num">${esc(k.saldo)}</td><td>${esc(nom(k.user))}</td><td>${esc(k.motivo)}</td></tr>`), 'Sin movimientos con esa búsqueda.')}`),
@@ -286,7 +303,7 @@ const VISTAS = {
   },
   recetas() {
     const adm = user().rol === 'admin';
-    return cab('Recetas', '', 'La medida que se descuenta por cada trago vendido.') + `<div class="recetas">${S.productos.filter((p) => p.cat === 'Cocteles' && !p.borrado).map((p) => { const lim = p.rec.reduce((a, b) => I(a[0]).stock / a[1] <= I(b[0]).stock / b[1] ? a : b); return `<article class="panel"><span class="foto" style="background:${FONDO.Cocteles}">${dibujo('Cocteles')}</span><h2>${esc(p.nombre)}</h2><ul class="simple">${p.rec.map(([i, q]) => `<li>${esc(I(i).nombre)}<b>${q} ml</b></li>`).join('')}</ul><p>Alcanza para <b>${disp(p)}</b>. Primero se acaba: ${esc(I(lim[0]).nombre)}.</p>${adm ? `<p>Cuesta ${sol(costo(p))}, el ${num(costo(p) / p.precio * 100, 0)} % del precio.</p>` : ''}</article>`; }).join('')}</div>`;
+    return cab('Recetas', '', 'La medida que se descuenta por cada trago vendido.') + `<div class="recetas">${S.productos.filter((p) => p.cat === 'Cocteles' && !p.borrado).map((p) => { const lim = p.rec.reduce((a, b) => I(a[0]).stock / a[1] <= I(b[0]).stock / b[1] ? a : b); return `<article class="panel"><span class="foto" style="background:${FONDO.Cocteles}">${imagen(p)}</span><h2>${esc(p.nombre)}</h2><ul class="simple">${p.rec.map(([i, q]) => `<li>${esc(I(i).nombre)}<b>${q} ml</b></li>`).join('')}</ul><p>Alcanza para <b>${disp(p)}</b>. Primero se acaba: ${esc(I(lim[0]).nombre)}.</p>${adm ? `<p>Cuesta ${sol(costo(p))}, el ${num(costo(p) / p.precio * 100, 0)} % del precio.</p>` : ''}</article>`; }).join('')}</div>`;
   },
   caja() {
     const de = S.cajaDesde || 0, vc = S.ventas.filter((v) => v.t >= de), by = (m) => suma(vc.filter((v) => v.met === m), (v) => v.total), c = S.caja.cierre, dif = c && c.contado - c.esperado, g = suma(S.gastos.filter((x) => x.t >= de), (x) => x.monto);
@@ -373,7 +390,14 @@ function cols(rs, ref) {
   const mil = (n) => tope >= 10000 ? num(n / 1000) + (n ? ' mil' : '') : num(n, 0);
   return `<div class="cols ${L > 15 ? 'muchas' : ''} ${ref ? 'conref' : ''}"><div class="eje">${Array.from({ length: Math.round(tope / paso) + 1 }, (_, i) => `<span style="bottom:${i * paso / tope * 100}%">${mil(i * paso)}</span>`).join('')}${ref ? `<u style="bottom:${ref / tope * 100}%"><s>Promedio<br>${sol0(ref)}</s></u>` : ''}</div><div class="barrasv">${rs.map((r, i) => { const tag = r.k ? 'button' : 'div'; return `<${tag} class="${r.sel ? 'sel' : ''} ${i < L / 4 ? 'iz' : i >= L * .75 ? 'dr' : ''}" ${r.k ? `data-a="per" data-k="${r.k}" aria-pressed="${!!r.sel}"` : 'tabindex="0"'} data-tip="${esc(r.tip)}" aria-label="${esc(r.tip)}"><em><i style="height:${r.v / tope * 100}%">${r.top && L <= 15 ? `<strong>${num(r.v, 0)}</strong>` : ''}</i></em><span>${r.et}</span></${tag}>`; }).join('')}</div></div>`;
 }
-const enTabla = (cs, rs) => `<details class="entabla"><summary>Ver en tabla</summary>${tabla(cs, rs.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? 'der num' : ''}">${c}</td>`).join('')}</tr>`), '', '')}</details>`;
+/* Hojas de lo que está en pantalla: [nombre, título, [[columna, tipo, sumar]], filas]. Los tipos están en excel.js */
+let HOJAS = [], PERIODO = '';
+const FMT = { t: (v) => v, s: sol, n: (v) => v, p: (v) => num(v * 100) + ' %', d: (v) => `${SEM[new Date(v).getDay()]} ${new Date(v).getDate()}`, m: (v) => `${MESES[new Date(v).getMonth()]} ${new Date(v).getFullYear()}` };
+const botonExcel = (k, t = 'Exportar en Excel', cl = '') => `<button class="btn excel ${cl}" data-a="excel" data-k="${k}">${ic('bajar')}${t}</button>`;
+function enTabla(nombre, titulo, cs, rs) {
+  if (globalThis.EXCEL) { HOJAS.push([nombre, titulo, cs, rs]); return botonExcel(HOJAS.length - 1); }
+  return `<details class="entabla"><summary>Ver en tabla</summary>${tabla(cs.map(([t], i) => (i ? '>' : '') + t), rs.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? 'der num' : ''}">${FMT[cs[i][1]](c)}</td>`).join('')}</tr>`), '', '')}</details>`;
+}
 const DONA = ['#b4532a', '#0c8a6e', '#d99a2b', '#6b4a8c', '#5b8f2f', '#a89a8c'];
 const margen = (p) => { const m = (p.precio - costo(p)) / p.precio * 100; return `<span class="pill ${m < 55 ? 'bajo' : ''}">${num(m, 0)} %</span>`; };
 const difer = (filas) => suma(filas, (r) => (r.real - r.teo) / I(r.id).tam * I(r.id).costo);
@@ -436,7 +460,7 @@ const MODAL = {
 function login() {
   return `<div class="login">${PAISAJE}<main class="entrar"><span class="logo">${MARCA}</span><p class="marca-t"><small>El Legado de</small>Mi Abuela</p><p>Restaurante Campestre</p><h1>¡Bienvenido de vuelta!</h1>
     ${Object.entries(ROL).map(([r, t]) => `<section><h2>${t}</h2><div class="fila">${S.usuarios.filter((u) => u.rol === r && u.activo).map((u) => `<button class="btn oscuro" data-a="entrar" data-id="${u.id}">${ic('persona')}${esc(u.nombre)}</button>`).join('')}</div></section>`).join('')}
-    <p class="ayuda">Demo sin contraseña. Carta, precios y personal son de muestra.</p><button class="liga" data-a="reiniciar">Volver a los datos de muestra</button></main></div>`;
+    <p class="ayuda">Demo sin contraseña. Carta, precios y personal son de muestra.</p><button class="liga" data-a="reiniciar">Volver a los datos de muestra</button>${globalThis.FOTOS ? '<p class="cred"><a href="creditos.html">Créditos de las fotos</a></p>' : ''}</main></div>`;
 }
 function render() {
   const act = document.activeElement, id = act?.id, sel = act?.type === 'search' ? act.selectionStart : null, scs = {};
@@ -497,6 +521,13 @@ const A = {
   cat(d) { V.cat = d.v; V.pag = 1; render(); }, pag(d) { V.pag = +d.v; render(); }, modo(d) { V.modo = d.v; render(); },
   verOrden: () => $('#orden').scrollIntoView(),
   mesa(d) { const m = S.mesas[d.n - 1]; if (user().rol === 'mozo' && m.mozo && m.mozo !== S.sesion) return aviso(`${sitio(m.n)}: atiende ${nom(m.mozo)}`); V.mesa = m.n; V.zona = zona(m.n); ir('orden'); },
+  tema(d) { V.tema = d.v; render(); $('.temas [aria-current]').focus({ preventScroll: true }); },
+  excel(d) {
+    const todo = d.k === 'todo', hs = todo ? [...HOJAS].sort((a, b) => (b[0] === 'Resumen') - (a[0] === 'Resumen')) : [HOJAS[d.k]], f = new Date(), dos = (n) => String(n).padStart(2, '0');
+    const archivo = `${todo ? 'Reporte Mi Negocio' : hs[0][0]} ${f.getFullYear()}-${dos(f.getMonth() + 1)}-${dos(f.getDate())}.xlsx`;
+    EXCEL(archivo, hs.map(([nombre, titulo, cols, filas]) => ({ nombre, titulo: `${LOCAL.nombre}: ${titulo}`, sub: `${/^Ventas por/.test(nombre) || !todo ? '' : PERIODO + ' '}Datos de muestra. Exportado el ${dos(f.getDate())}/${dos(f.getMonth() + 1)}/${f.getFullYear()}.`, cols, filas })));
+    aviso(`Se descargó ${archivo}`);
+  },
   per(d) { V.per = V.per === d.k && d.k.includes(':') ? 'mes' : d.k; render(); },
   zona(d) { V.zona = +d.k; render(); $('main').scrollTop = 0; $('.zonas [aria-current]').focus({ preventScroll: true }); },
   agregar(d) {
