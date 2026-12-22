@@ -1,0 +1,17 @@
+/* El plato de la portada se arma al abrir la carta con un video corto (plato/armado-*.mp4).
+   El video trae la misma mesa y calza justo encima; al terminar queda la foto y el video se quita (portada.js). */
+.arma .plato-grande{animation:muestra .01s 5s both}  /* si portada.js no llegara a cargar, la foto aparece igual */
+@keyframes muestra{from{opacity:0}}
+.arma .plato-grande.listo{animation:muestra .28s both}
+.arma .plato-grande.espera{animation:none;opacity:0}
+/* --w es el ancho de la mesa, igual que en yapa.css; los bordes se difuminan para que no se note el corte */
+.armado{--w:max(100vw,calc(var(--alto)*2));position:absolute;left:calc(var(--x,50%) + var(--w)*.22);top:calc(50% + var(--w)*.008);width:calc(var(--w)*.53);height:auto;max-width:none;translate:-50% -50%;pointer-events:none;opacity:0;transition:opacity .3s;
+-webkit-mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000),linear-gradient(#0000,#000 3%,#000 97%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000),linear-gradient(#0000,#000 3%,#000 97%,#0000);mask-composite:intersect}
+.armado.va{opacity:1}
+.armado.sale{opacity:0}
+@media(min-width:1201px){.mesa{width:max(100vw,calc(var(--alto)*2))}}  /* la barra de desplazamiento no corre el mantel */
+@media(min-width:761px) and (max-width:1200px){.armado{--w:max(116vw,calc(var(--alto)*2))}}
+@media(min-width:761px) and (max-width:960px){.armado{--w:max(136vw,calc(var(--alto)*2))}}
+@media(max-width:760px){
+.armado{--w:max(100vw,calc(var(--alto)*.763));left:calc(50% + var(--w)*.0667 - 1px);top:auto;bottom:0;width:calc(var(--w)*.8667);translate:-50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 3%),linear-gradient(#0000,#000 4%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 3%),linear-gradient(#0000,#000 4%);mask-composite:intersect}
+}
