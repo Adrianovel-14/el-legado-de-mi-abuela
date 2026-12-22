@@ -1,0 +1,217 @@
+/* Sistema: lo que se suma a la versión elegante */
+.dato{display:none}
+
+/* Entrada con usuario y contraseña */
+.acceso{display:grid;gap:10px;text-align:left;margin:10px 0 6px}
+.acceso .btn{width:100%;min-height:44px;font-size:16px}
+.acceso .mal{margin:0;color:var(--rojo);font-weight:700}
+
+/* Tarjeta de mesa ocupada: arriba imprime la comanda, abajo pagar, editar, precuenta y cambiar de mesa */
+.mesa.con-acc{padding:0;justify-content:stretch;align-items:stretch}
+.m-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px 6px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:0}
+.m-top:hover{background:#ffffff14}
+.m-acc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:40px;flex:none}
+.m-acc button{border:0;display:grid;place-items:center;color:#fff;cursor:pointer}
+.m-acc svg{width:19px;height:19px}
+.m-acc button:hover{filter:brightness(1.12)}
+.m-acc button:focus-visible,.m-top:focus-visible{outline:3px solid var(--madera);outline-offset:-3px}
+.a-pag{background:#3f8f5f}.a-edi{background:#4a63c9}.a-pre{background:#2e8fd0}.a-mov{background:#e0962e}
+.mesa.con-acc:hover{transform:none}
+.mesa.con-acc b{padding:0 0 2px}
+.mesa.con-acc em{font-size:13px}
+@media (max-width:700px){.m-acc{height:36px}.m-acc svg{width:17px;height:17px}}
+
+/* Nota para la comanda */
+.nota-com{margin-bottom:8px}
+.nota-com input{flex:1}
+
+/* Notas rápidas */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:6px 11px;border-radius:16px;border:1px solid var(--linea);background:#fff}
+.chips input:checked+span{background:var(--roble);border-color:var(--roble);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--cobre);outline-offset:2px}
+
+/* Tablero de barra */
+.papel .quien{margin:0 0 4px;font-size:12px;color:var(--suave)}
+.papel .quien em{font-style:normal;font-weight:700;color:var(--cobre)}
+.papel.adic{border-left:4px solid var(--cobre)}
+.papel .nota-c{margin:6px 0 0;padding:5px 8px;background:#fff3d6;border-radius:6px;font-weight:700}
+.papel footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* Comanda impresa de cocina */
+.comanda .lugar{font-size:28px;font-weight:700;margin:0;line-height:1.1}
+.comanda .zona-c{font-size:12px;margin:0 0 2px;text-transform:uppercase}
+.comanda .fh{margin:0;font-size:11.5px}
+.comanda .adic{font-weight:700;border:1px solid #000;display:inline-block;padding:1px 8px;margin:2px 0}
+.comanda .dir{font-size:12px;margin:0 0 4px}
+.comanda table{margin-top:8px}
+.comanda td{font-size:14px;font-weight:700}
+.comanda td small{display:block;font-weight:500;font-size:12.5px}
+.comanda :is(td,th):first-child{width:42px;text-align:center}
+.comanda :is(td,th):nth-child(2){text-align:left}
+.comanda .nota-c{text-align:left;font-weight:700;font-size:13px;border:1px dashed #000;padding:4px 6px;margin:6px 0}
+
+/* Cobro mixto */
+.mixto{margin:6px 0 10px}
+.mixto summary{cursor:pointer;color:var(--cobre);font-weight:700}
+.mixto .fila{margin-top:8px}
+
+/* Datos del local */
+.ajustes-g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.ajustes{display:grid;gap:10px;max-width:520px}
+.ajustes-g>.boleta{max-width:80mm}
+@media (max-width:800px){.ajustes-g{grid-template-columns:1fr}}
+
+/* Pedido: tabla con foto, precio, cantidad e importe */
+.it-cab,.orden li{display:grid;grid-template-columns:24px 46px minmax(0,1fr) 106px 64px 38px;gap:8px;align-items:center}
+.it-cab{position:sticky;top:-6px;z-index:2;padding:9px 8px;background:var(--roble);color:#fff;font-size:13px;font-weight:700;border-radius:5px;text-transform:uppercase}
+.it-cab span:nth-child(2){grid-column:2/4}
+.it-cab span:nth-child(3){text-align:center}
+.it-cab span:nth-child(4){text-align:right}
+.orden li{padding:8px}
+.orden .mini{width:44px;height:44px;margin:0;border-radius:6px}
+.orden .que>b{display:block;line-height:1.2}
+.pu{color:var(--verde);font-weight:700;font-size:13.5px;margin-right:10px}
+.orden .que small{display:inline}
+.orden .que .nota-t,.orden .anul .que small{display:block}
+.nota-b{display:inline-flex;align-items:center;gap:3px;color:var(--cobre);font-size:13px;font-weight:600;min-height:24px}
+.nota-b .ic{width:13px;height:13px}
+.cant{gap:0;justify-content:center}
+.cant button{width:32px;height:36px;border-radius:4px 0 0 4px;font-size:18px}
+.cant button:last-child{border-radius:0 4px 4px 0}
+.cant .q{width:38px;height:36px;padding:0;border:1px solid var(--roble);border-inline:0;border-radius:0;background:#fff;color:var(--ink);text-align:center;font-weight:700;line-height:34px;appearance:textfield;-moz-appearance:textfield}
+.cant b.q:only-child{border:0;background:none}
+.cant .q::-webkit-inner-spin-button{appearance:none}
+.x-it{width:38px;height:34px;border-radius:4px;display:grid;place-items:center;background:var(--rojo);color:#fff}
+.x-it:hover{filter:brightness(1.12)}
+.tot .tp{font-size:16px}
+.tot .tv{font-size:24px;line-height:1.25;white-space:nowrap}
+.items{height:max(150px,calc(100vh - 500px))}
+body:has(.fondo-modal) #aviso{top:16px;bottom:auto;right:50%;transform:translate(50%,-120px)}
+body:has(.fondo-modal) #aviso.ver{transform:translate(50%,0)}
+
+/* Productos Vendidos: qué días se están viendo y cuánto suman */
+.herr:has(.suma-v){align-items:center;gap:10px 18px;flex-wrap:wrap}
+.suma-v b{white-space:nowrap}
+
+/* Mesa ocupada: hora, total y cliente */
+.mesa b small{font:600 14px/1 var(--texto,inherit);color:inherit;opacity:.85;white-space:nowrap}
+.mesa span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.mesa:not(.libre) span{font-size:15px;line-height:1.5}
+.mesa span i{font-weight:700}
+.con-acc .m-top{width:100%}
+
+/* Ventanas anchas: cabecera oscura y pie con los botones */
+.modal.ancho{width:min(1180px,100%);padding:0;gap:0;border:0;overflow:hidden}
+.modal.medio-a{width:min(980px,100%)}
+.modal.ancho>header{margin:0;padding:14px 12px 14px 22px;background:var(--roble);color:#fff;border:0}
+.modal.ancho>header h2{display:flex;align-items:center;gap:9px;font-size:21px}
+.modal.ancho>header h2 .ic{width:22px;height:22px}
+.modal.ancho>footer{display:flex;justify-content:end;gap:10px;padding:16px 20px;border-top:1px solid var(--linea)}
+.modal.ancho>footer .btn{min-height:44px;padding-inline:24px;font-weight:700}
+.modal.ancho>footer .btn.rojo{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+.pagar{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);padding:16px 20px}
+.pagar>div:first-child{padding-right:20px}
+.res-v{padding-left:20px;border-left:2px solid var(--linea)}
+.pagar h3{margin:0 0 6px;font-size:15px;font-weight:700}
+.pagar *+h3{margin-top:16px}
+.fila-c{display:flex;flex-wrap:wrap;gap:12px 36px}
+.corr{width:170px}
+.corr input{text-align:center;font-weight:700;background:#0000000a}
+.seg{display:flex;border:1px solid var(--roble);border-radius:5px;overflow:hidden;width:fit-content;max-width:100%}
+.modal .seg label{display:block;position:relative}
+.seg label+label{border-left:1px solid var(--roble)}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;padding:4px 26px;font-weight:700;background:#fff;white-space:nowrap}
+.seg :checked+span{background:var(--roble);color:#fff}
+.seg :focus-visible+span{outline:2px solid #1f6f8b;outline-offset:-4px}
+.montos{display:grid;gap:8px;justify-content:center;margin-top:10px}
+.monto{display:flex}
+.monto>span,.monto>select{width:122px}
+.monto>span,.monto>select,.monto>button{height:48px;display:grid;place-items:center;padding:0 14px;border:0;background:var(--verde);color:#fff;font-weight:700}
+.monto>span,.monto>select{border-radius:5px 0 0 5px}
+.monto>select{padding:0 6px;text-align:center}
+.monto>input{appearance:textfield;-moz-appearance:textfield}
+.monto>input::-webkit-inner-spin-button{appearance:none}
+.montos{justify-items:start}
+.monto>input{width:130px;height:48px;border-radius:0;text-align:center;font-size:18px;font-weight:700}
+.monto>button{border-radius:0 5px 5px 0;box-shadow:0 5px 10px #0002}
+.monto>.quita{min-width:44px;padding:0;margin-left:6px;border-radius:5px;background:none;color:var(--rojo);box-shadow:none}
+#cb-saldo{min-height:28px;margin-top:6px;text-align:center;font-size:18px;font-weight:700}
+.mas-m{display:inline-flex;align-items:center;gap:5px;min-height:32px;font-weight:600}
+.cli-c{display:grid;gap:6px}
+.obs-c textarea{height:84px;max-width:340px;resize:vertical}
+.corre-t{max-height:min(420px,56vh);overflow:auto}
+.corre-t thead tr{background:var(--roble)}
+.corre-t thead th,.tarjeta .corre-t thead th{background:var(--roble);color:#fff;font-size:13px;text-transform:uppercase;position:sticky;top:0;z-index:1}
+.res-v td{padding:11px 10px}
+.res-v :is(td,th):first-child{padding-left:14px}
+.res-v tfoot td{position:sticky;bottom:0;background:var(--papel,#fff);border-top:2px solid var(--roble);border-bottom:0;font-weight:700}
+.res-v tfoot td:first-child{text-align:right}
+
+/* Registrar cliente o proveedor */
+.reg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 26px;padding:16px 20px 20px}
+.cpo label{display:block;margin-bottom:4px;font-weight:600}
+.cpo .grupo>*{height:46px}
+.cpo .grupo>span{width:48px}
+.cpo input:disabled{background:#0000000d}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c8{grid-column:span 8}.c12{grid-column:span 12}
+
+/* Más y menos vendidos */
+.top-t h1{text-transform:uppercase;font-size:18px}
+.top-t .info{position:relative}
+.top-t .info[data-tip]:is(:hover,:focus-visible):after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);bottom:auto;left:50%;transform:translateX(-50%);z-index:25;width:max-content;max-width:230px;white-space:normal;text-transform:none;background:var(--ink);color:#fff;padding:7px 10px;border-radius:5px;font:600 13px/1.35 var(--texto,inherit);letter-spacing:0}
+.pastel{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:center;padding:14px 8px}
+.pastel svg{display:block;width:100%;max-width:390px;margin:auto;overflow:visible}
+.pastel path{stroke:#fff;stroke-width:2;transition:opacity .15s}
+.pastel svg:hover path:not(:hover){opacity:.55}
+.pastel text{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0007;stroke-width:2.4px;stroke-linejoin:round;letter-spacing:0}
+.pastel li{display:flex;align-items:center;gap:7px;padding:3px 0;line-height:1.2;font-size:14px}
+.pastel li i{width:12px;height:12px;border-radius:50%;flex:none}
+.menos-t{max-width:760px;margin-inline:auto}
+.menos-t .corre-t{max-height:318px}
+.menos-t td{padding-block:11px}
+.pill.nada-v{color:var(--rojo);border-color:currentColor;background:none}
+
+@media (max-width:1250px){.seg span{padding-inline:16px}.it-cab,.orden li{grid-template-columns:20px 40px minmax(0,1fr) 96px 58px 34px;gap:6px}.orden .mini{width:40px;height:40px}.cant button{width:28px}.x-it{width:34px}}
+@media (max-width:900px){
+.pagar{grid-template-columns:minmax(0,1fr);gap:18px}
+.pagar>div:first-child{padding-right:0}
+.res-v{padding:16px 0 0;border-left:0;border-top:2px solid var(--linea)}
+.c3,.c4,.c5{grid-column:span 6}.c8{grid-column:span 12}
+}
+@media (max-width:640px){
+.fondo-modal:has(.ancho){padding:0;place-items:start stretch}
+.modal.ancho{border-radius:0;min-height:100%;align-content:start}
+.modal.ancho>header h2{font-size:18px}
+.modal.ancho>footer{position:sticky;bottom:0;background:#fff;padding:12px 14px;z-index:3}
+.modal.ancho>footer .btn{flex:1;padding-inline:10px;white-space:normal;line-height:1.2}
+.pagar,.reg{padding:14px}
+.reg{gap:12px}
+.c3,.c4,.c5,.c8{grid-column:span 12}
+.seg{width:100%;flex-wrap:wrap}
+.seg label{flex:1 1 30%}
+.seg span{padding-inline:6px}
+.monto>span,.monto>select{width:96px}
+.montos{justify-items:stretch}
+.monto>input{width:100%;flex:1}
+.montos{justify-content:stretch}
+.obs-c textarea{max-width:none}
+.pastel{grid-template-columns:minmax(0,1fr);gap:16px}
+.pastel ul{columns:2;column-gap:14px}
+.it-cab{display:none}
+.orden li{grid-template-columns:44px minmax(0,1fr) auto}
+.orden li>.n-it{display:none}
+.orden li>div:first-child{grid-column:auto}
+.orden li>.que{grid-column:2/4}
+.orden li>.cant{grid-column:1/3;justify-content:start}
+.orden li>strong{display:none}
+.orden li>.x-it{width:44px;height:40px}
+.cant button{width:44px;height:40px}
+.cant .q{width:48px;height:40px}
+.menos-t .corre-t{max-height:none}
+.mesa b small{display:block;font-size:12px}
+.mesa:not(.libre) span{font-size:12.5px}
+}
