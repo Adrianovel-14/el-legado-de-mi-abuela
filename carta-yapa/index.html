@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Carta de El Legado de Mi Abuela, Arequipa</title>
+<meta name="description" content="Carta de El Legado de Mi Abuela, restaurante campestre en Arequipa: rocoto relleno, chicharrones, guisos y chicha de guiñapo. Pide por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a3123c">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yapa.css"></head><body>
+<a class="salta" href="#carta">Ir a la carta</a>
+<header class="portada" id="inicio">
+  <picture class="mesa"><source media="(max-width:760px)" srcset="fotos/mesa-alta.webp"><img src="fotos/mesa-ancha.webp" alt="" width="2000" height="1000"></picture>
+  <img class="plato-grande" src="fotos/plato.webp" width="1500" height="1108" alt="Rocoto relleno con pastel de papa en plato de barro" fetchpriority="high">
+  <div class="saludo"><span class="marca"></span><h1>El Legado de <span>Mi Abuela</span></h1><div id="saludo"></div></div>
+</header>
+<nav class="cats" aria-label="Categorías"><div class="tira"><a class="marca" href="#inicio" aria-label="Ir al inicio"></a><div id="cats"></div><button class="redondo" data-a="buscar" aria-label="Buscar un plato"></button></div></nav>
+<main id="carta">
+  <div class="menu">
+    <section class="abuela" id="abuela" aria-labelledby="t-abuela"></section>
+    <div class="busca"><label for="q">Buscar en la carta</label><input id="q" type="search" placeholder="Rocoto, cuy, chicha" autocomplete="off" enterkeyhint="search"></div>
+    <div id="platos"></div>
+  </div>
+  <dialog id="pedido" aria-label="Tu mesa"><div class="hoja" id="hoja-pedido"></div></dialog>
+</main>
+<footer><div class="pie">
+  <div><h2>Avenida Dolores, frente a Rústica</h2><p id="dir"></p><p>Abre desde las 10 a. m.</p><a class="btn claro" id="mapa">Cómo llegar</a></div>
+  <div><h2>Reservas y delivery al <span id="tel"></span></h2><p>Aceptamos Yape, tarjetas, transferencias y efectivo.</p><a class="btn claro" id="wa">Escribir por WhatsApp</a></div>
+  <p class="cred">Imágenes referenciales. <a href="creditos.html">Créditos de las fotos</a></p></div></footer>
+<button class="barra" id="barra" data-a="mesa" hidden></button>
+<dialog id="ventana"><div class="hoja" id="hoja-ventana"></div></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="../web/carta.js"></script><script src="ajustes.js"></script><script src="dibujos.js"></script><script src="yapa.js"></script></body></html>

@@ -1,0 +1,27 @@
+/* La letra de esta versión. Todo lo demás viene de ../carta-yapa/yapa.css
+   Legado Azulejo: propia, dibujada a partir del azulejo de la calle Puente Bolognesi (letra/hacer-letra.py).
+   Rakkas y Alegreya Sans: libres, licencia OFL (letra/LICENCIAS.txt). */
+@font-face{font-family:"Legado Azulejo";src:url(letra/legado-azulejo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Rakkas Carta";src:url(letra/rakkas.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:84%}
+@font-face{font-family:"Alegreya Sans Carta";src:url(letra/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:107%}
+@font-face{font-family:"Alegreya Sans Carta";src:url(letra/alegreya-sans-700.woff2) format("woff2");font-weight:600 700;font-display:swap;size-adjust:107%}
+:root{--letrero:"Legado Azulejo","Rakkas Carta",Georgia,serif;--titulo:"Rakkas Carta",Georgia,serif;--texto:"Alegreya Sans Carta","Segoe UI",sans-serif}
+#platos section>h2{font-family:var(--letrero);text-transform:none}
+.abuela h2,#pedido .tapa h2{font-family:var(--letrero)}
+h1{font-size:clamp(64px,6.7vw,104px);line-height:.94}
+.vuelve h1{font-size:clamp(46px,4.6vw,68px)}
+#saludo>p{max-width:430px}
+#cats a{font-size:21px}
+@media(min-width:1201px) and (max-width:1400px){#cats{gap:20px}}
+.loza em{font-size:14px}
+.items strong{font-size:20px}
+@media(min-width:761px) and (max-width:1200px){
+.deNuevo .btn{padding-inline:16px;font-size:21px}
+.portada.vuelve{--alto:max(720px,86svh)}
+}
+@media(min-width:761px) and (max-width:960px){.portada.vuelve{--alto:max(800px,86svh)}}
+@media(max-width:760px){
+h1{font-size:min(15.8vw,72px)}
+.vuelve h1{font-size:min(11.6vw,52px)}
+#platos section>h2{font-size:min(11vw,48px)}
+}
